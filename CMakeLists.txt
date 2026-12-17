@@ -6,9 +6,48 @@ set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-add_executable(smartfinder src/main.c)
+# Main application
+add_executable(smartfinder
+    src/main.c
+    src/common/data_structures/dynamic_array.c
+)
+
+target_include_directories(smartfinder PRIVATE include)
 
 target_compile_options(smartfinder PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Unit tests
+enable_testing()
+
+add_executable(test_dynamic_array
+    tests/test_dynamic_array.c
+    src/common/data_structures/dynamic_array.c
+)
+
+target_include_directories(test_dynamic_array PRIVATE include)
+
+target_compile_options(test_dynamic_array PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+    -UNDEBUG
+)
+
+add_test(NAME dynamic_array COMMAND test_dynamic_array)
+
+# Benchmarks
+add_executable(benchmark_dynamic_array
+    benchmarks/benchmark_dynamic_array.c
+    src/common/data_structures/dynamic_array.c
+)
+
+target_include_directories(benchmark_dynamic_array PRIVATE include)
+
+target_compile_options(benchmark_dynamic_array PRIVATE
     -Wall
     -Wextra
     -Wpedantic
