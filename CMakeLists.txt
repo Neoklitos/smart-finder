@@ -10,6 +10,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_executable(smartfinder
     src/main.c
     src/common/data_structures/dynamic_array.c
+    src/common/data_structures/hash_table.c
 )
 
 target_include_directories(smartfinder PRIVATE include)
@@ -23,6 +24,7 @@ target_compile_options(smartfinder PRIVATE
 # Unit tests
 enable_testing()
 
+# Test for dynamic array
 add_executable(test_dynamic_array
     tests/test_dynamic_array.c
     src/common/data_structures/dynamic_array.c
@@ -39,7 +41,26 @@ target_compile_options(test_dynamic_array PRIVATE
 
 add_test(NAME dynamic_array COMMAND test_dynamic_array)
 
+# Test for hash table
+add_executable(test_hash_table
+    tests/test_hash_table.c
+    src/common/data_structures/hash_table.c
+)
+
+target_include_directories(test_hash_table PRIVATE include)
+
+target_compile_options(test_hash_table PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+    -UNDEBUG
+)
+
+add_test(NAME hash_table COMMAND test_hash_table)
+
 # Benchmarks
+
+# Benchmark for dynamic array
 add_executable(benchmark_dynamic_array
     benchmarks/benchmark_dynamic_array.c
     src/common/data_structures/dynamic_array.c
@@ -48,6 +69,21 @@ add_executable(benchmark_dynamic_array
 target_include_directories(benchmark_dynamic_array PRIVATE include)
 
 target_compile_options(benchmark_dynamic_array PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+
+# Benchmark for hash table
+add_executable(benchmark_hash_table
+    benchmarks/benchmark_hash_table.c
+    src/common/data_structures/hash_table.c
+)
+
+target_include_directories(benchmark_hash_table PRIVATE include)
+
+target_compile_options(benchmark_hash_table PRIVATE
     -Wall
     -Wextra
     -Wpedantic
