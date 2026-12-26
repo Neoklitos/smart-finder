@@ -8,7 +8,7 @@
 double benchmark_append(size_t count, size_t capacity) {
     DynamicArray *arr = NULL;
 
-    if (dynamic_array_create(&arr, sizeof(int), capacity) != SUCCESS) {
+    if (dynamic_array_create(&arr, sizeof(int), capacity) != DYNAMIC_ARRAY_SUCCESS) {
         return -1.0;
     }
 
@@ -19,7 +19,7 @@ double benchmark_append(size_t count, size_t capacity) {
     for (size_t i = 0; i < count; i++) {
         int value = (int)i;
 
-        if (dynamic_array_append(arr, &value) != SUCCESS) {
+        if (dynamic_array_append(arr, &value) != DYNAMIC_ARRAY_SUCCESS) {
             dynamic_array_destroy(&arr);
             return -1.0;
         }
