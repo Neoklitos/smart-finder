@@ -11,6 +11,7 @@ add_executable(smartfinder
     src/main.c
     src/common/data_structures/dynamic_array.c
     src/common/data_structures/hash_table.c
+    src/common/metadata/directory_catalogue.c
 )
 
 target_include_directories(smartfinder PRIVATE include)
@@ -58,6 +59,25 @@ target_compile_options(test_hash_table PRIVATE
 
 add_test(NAME hash_table COMMAND test_hash_table)
 
+# Test for directory catalogue
+add_executable(test_directory_catalogue
+    tests/test_directory_catalogue.c
+    src/common/metadata/directory_catalogue.c
+    src/common/data_structures/dynamic_array.c
+    src/common/data_structures/hash_table.c
+)
+
+target_include_directories(test_directory_catalogue PRIVATE include)
+
+target_compile_options(test_directory_catalogue PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+    -UNDEBUG
+)
+
+add_test(NAME directory_catalogue COMMAND test_directory_catalogue)
+
 # Benchmarks
 
 # Benchmark for dynamic array
@@ -84,6 +104,22 @@ add_executable(benchmark_hash_table
 target_include_directories(benchmark_hash_table PRIVATE include)
 
 target_compile_options(benchmark_hash_table PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+# Benchmark for directory catalogue
+add_executable(benchmark_directory_catalogue
+    benchmarks/benchmark_directory_catalogue.c
+    src/common/metadata/directory_catalogue.c
+    src/common/data_structures/dynamic_array.c
+    src/common/data_structures/hash_table.c
+)
+
+target_include_directories(benchmark_directory_catalogue PRIVATE include)
+
+target_compile_options(benchmark_directory_catalogue PRIVATE
     -Wall
     -Wextra
     -Wpedantic
